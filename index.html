@@ -1,109 +1,1675 @@
 
+
 <!DOCTYPE html>
+
 <html lang="ja">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Shoji En - Personal Portfolio">
-<title>SHOJI EN | Personal Portfolio</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:#f5f2ea;color:#202522;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;line-height:1.8}
-header{background:#173f35;color:#f5f2ea;padding:22px 7%;display:flex;justify-content:space-between;align-items:center}
-.logo{font-family:Georgia,serif;font-size:23px;letter-spacing:3px}
-nav{display:flex;gap:18px;flex-wrap:wrap}
-nav a{color:#e8e5dc;text-decoration:none;font-size:11px;letter-spacing:1px}
-.hero{background:#173f35;color:#f5f2ea;padding:90px 8% 100px;min-height:530px;display:flex;flex-direction:column;justify-content:center}
-.eyebrow{color:#c4ad82;font-size:11px;letter-spacing:3px;margin-bottom:28px}
-h1{font-family:Georgia,serif;font-size:clamp(43px,10vw,76px);font-weight:400;line-height:1.2;letter-spacing:-2px}
-.hero p{margin-top:25px;font-size:15px;color:#ddd9ce}
-.hero .sub{font-size:11px;letter-spacing:2px;color:#c4ad82;margin-top:55px}
-section{padding:75px 8%;border-bottom:1px solid #dedbd2}
-.tag{font-size:11px;letter-spacing:3px;color:#92794e;margin-bottom:15px}
-h2{font-family:Georgia,serif;font-size:34px;font-weight:400;color:#173f35;margin-bottom:25px}
-.lead{font-size:16px;line-height:2;color:#454a46}
-.item{padding:23px 0;border-top:1px solid #d9d7ce}
-.item h3{font-size:17px;color:#173f35;margin-bottom:7px}
-.item p{font-size:13px;color:#666}
-footer{background:#173f35;color:#eee9dd;padding:45px 8%;text-align:center}
-footer p{font-size:11px;letter-spacing:2px}
-a{color:inherit}
-@media(min-width:700px){
-.hero,section{padding-left:15%;padding-right:15%}
-}
-</style>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="theme-color" content="#14243A">
+
+  <meta name="description" content="燕曻司 巧の公式ポートフォリオ。経歴、実績、プロジェクト、価値観をご紹介します。">
+
+  <title>燕曻司 巧 | Official Portfolio</title>
+
+  <style>
+
+    :root {
+
+      --navy: #14243a;
+
+      --navy-light: #263b56;
+
+      --black: #17191d;
+
+      --white: #ffffff;
+
+      --gray: #707783;
+
+      --light: #f4f6f8;
+
+      --line: #e5e8ed;
+
+      --max-width: 1160px;
+
+    }
+
+    * {
+
+      margin: 0;
+
+      padding: 0;
+
+      box-sizing: border-box;
+
+    }
+
+    html {
+
+      scroll-behavior: smooth;
+
+      scroll-padding-top: 90px;
+
+    }
+
+    body {
+
+      font-family:
+
+        -apple-system,
+
+        BlinkMacSystemFont,
+
+        "Helvetica Neue",
+
+        "Hiragino Kaku Gothic ProN",
+
+        "Yu Gothic",
+
+        Meiryo,
+
+        sans-serif;
+
+      color: var(--black);
+
+      background: var(--white);
+
+      line-height: 1.85;
+
+      letter-spacing: 0.035em;
+
+    }
+
+    a {
+
+      color: inherit;
+
+      text-decoration: none;
+
+    }
+
+    img {
+
+      display: block;
+
+      max-width: 100%;
+
+    }
+
+    .container {
+
+      width: min(90%, var(--max-width));
+
+      margin: 0 auto;
+
+    }
+
+    /* HEADER */
+
+    header {
+
+      position: fixed;
+
+      z-index: 1000;
+
+      top: 0;
+
+      left: 0;
+
+      width: 100%;
+
+      height: 76px;
+
+      background: rgba(255,255,255,0.96);
+
+      border-bottom: 1px solid rgba(20,36,58,0.08);
+
+      backdrop-filter: blur(12px);
+
+    }
+
+    .header-inner {
+
+      height: 100%;
+
+      width: min(92%, 1320px);
+
+      margin: auto;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: space-between;
+
+    }
+
+    .logo {
+
+      color: var(--navy);
+
+      font-size: 19px;
+
+      font-weight: 750;
+
+      letter-spacing: 0.12em;
+
+    }
+
+    .logo span {
+
+      display: block;
+
+      font-size: 9px;
+
+      letter-spacing: 0.25em;
+
+      color: var(--gray);
+
+      font-weight: 500;
+
+      margin-top: -3px;
+
+    }
+
+    nav {
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 27px;
+
+    }
+
+    nav a {
+
+      font-size: 11px;
+
+      font-weight: 650;
+
+      letter-spacing: 0.08em;
+
+      transition: color .2s;
+
+    }
+
+    nav a:hover {
+
+      color: #55769c;
+
+    }
+
+    .menu-toggle {
+
+      display: none;
+
+      background: none;
+
+      border: none;
+
+      color: var(--navy);
+
+      font-size: 25px;
+
+      cursor: pointer;
+
+    }
+
+    /* HERO */
+
+    .hero {
+
+      min-height: 720px;
+
+      padding: 150px 0 110px;
+
+      background: var(--navy);
+
+      color: var(--white);
+
+      display: flex;
+
+      align-items: center;
+
+      position: relative;
+
+      overflow: hidden;
+
+    }
+
+    .hero::after {
+
+      content: "";
+
+      position: absolute;
+
+      width: 600px;
+
+      height: 600px;
+
+      border: 1px solid rgba(255,255,255,0.09);
+
+      border-radius: 50%;
+
+      right: -170px;
+
+      top: 70px;
+
+      pointer-events: none;
+
+    }
+
+    .hero-inner {
+
+      display: grid;
+
+      grid-template-columns: 1.1fr 0.9fr;
+
+      align-items: center;
+
+      gap: 70px;
+
+      position: relative;
+
+      z-index: 1;
+
+    }
+
+    .eyebrow {
+
+      font-size: 11px;
+
+      font-weight: 600;
+
+      letter-spacing: 0.25em;
+
+      text-transform: uppercase;
+
+    }
+
+    .hero .eyebrow {
+
+      color: #aabbd0;
+
+      margin-bottom: 28px;
+
+    }
+
+    .hero h1 {
+
+      font-size: clamp(38px, 5.5vw, 68px);
+
+      line-height: 1.35;
+
+      letter-spacing: 0.09em;
+
+      font-weight: 650;
+
+      margin-bottom: 22px;
+
+    }
+
+    .hero-subtitle {
+
+      font-size: 15px;
+
+      color: #d0d8e2;
+
+      margin-bottom: 36px;
+
+    }
+
+    .hero-description {
+
+      max-width: 520px;
+
+      color: #c2ccd8;
+
+      font-size: 13px;
+
+      line-height: 2.2;
+
+    }
+
+    .hero-links {
+
+      display: flex;
+
+      gap: 15px;
+
+      margin-top: 40px;
+
+      flex-wrap: wrap;
+
+    }
+
+    .button {
+
+      display: inline-flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      min-width: 165px;
+
+      padding: 14px 24px;
+
+      border: 1px solid rgba(255,255,255,0.6);
+
+      color: white;
+
+      font-size: 11px;
+
+      letter-spacing: 0.12em;
+
+      transition: .25s;
+
+    }
+
+    .button:hover {
+
+      background: white;
+
+      color: var(--navy);
+
+    }
+
+    .hero-photo {
+
+      width: 100%;
+
+      max-width: 410px;
+
+      height: 470px;
+
+      justify-self: end;
+
+      background: #263b56;
+
+      border: 1px solid rgba(255,255,255,0.15);
+
+      overflow: hidden;
+
+    }
+
+    .hero-photo img {
+
+      width: 100%;
+
+      height: 100%;
+
+      object-fit: cover;
+
+      object-position: center;
+
+    }
+
+    .photo-placeholder {
+
+      height: 100%;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      flex-direction: column;
+
+      color: #b6c3d3;
+
+      font-size: 12px;
+
+      letter-spacing: 0.2em;
+
+    }
+
+    .photo-placeholder strong {
+
+      font-size: 64px;
+
+      font-weight: 400;
+
+      margin-bottom: 10px;
+
+      letter-spacing: 0.1em;
+
+    }
+
+    /* COMMON SECTION */
+
+    section {
+
+      padding: 110px 0;
+
+    }
+
+    .section-heading {
+
+      margin-bottom: 55px;
+
+    }
+
+    .section-heading .eyebrow {
+
+      color: #6c7e94;
+
+      margin-bottom: 12px;
+
+    }
+
+    .section-heading h2 {
+
+      font-size: 32px;
+
+      font-weight: 650;
+
+      letter-spacing: 0.08em;
+
+      color: var(--navy);
+
+    }
+
+    .section-heading p {
+
+      margin-top: 13px;
+
+      font-size: 13px;
+
+      color: var(--gray);
+
+    }
+
+    /* PROFILE */
+
+    .profile {
+
+      background: var(--white);
+
+    }
+
+    .profile-grid {
+
+      display: grid;
+
+      grid-template-columns: 0.75fr 1.25fr;
+
+      gap: 80px;
+
+    }
+
+    .profile-name {
+
+      font-size: 31px;
+
+      color: var(--navy);
+
+      font-weight: 650;
+
+      margin-bottom: 10px;
+
+    }
+
+    .profile-role {
+
+      font-size: 13px;
+
+      color: var(--gray);
+
+    }
+
+    .profile-text {
+
+      font-size: 14px;
+
+      line-height: 2.3;
+
+      color: #444b55;
+
+    }
+
+    .profile-table {
+
+      margin-top: 35px;
+
+      border-top: 1px solid var(--line);
+
+    }
+
+    .profile-row {
+
+      display: grid;
+
+      grid-template-columns: 110px 1fr;
+
+      gap: 20px;
+
+      padding: 16px 0;
+
+      border-bottom: 1px solid var(--line);
+
+      font-size: 12px;
+
+    }
+
+    .profile-row dt {
+
+      color: var(--gray);
+
+    }
+
+    .profile-row dd {
+
+      font-weight: 550;
+
+    }
+
+    /* CAREER */
+
+    .career {
+
+      background: var(--light);
+
+    }
+
+    .timeline {
+
+      max-width: 850px;
+
+      border-left: 1px solid #cbd3dd;
+
+      margin-left: 8px;
+
+    }
+
+    .timeline-item {
+
+      position: relative;
+
+      padding: 0 0 45px 38px;
+
+    }
+
+    .timeline-item:last-child {
+
+      padding-bottom: 0;
+
+    }
+
+    .timeline-item::before {
+
+      content: "";
+
+      position: absolute;
+
+      top: 8px;
+
+      left: -5px;
+
+      width: 9px;
+
+      height: 9px;
+
+      background: var(--navy);
+
+      border-radius: 50%;
+
+    }
+
+    .timeline-date {
+
+      color: #687b92;
+
+      font-size: 12px;
+
+      font-weight: 650;
+
+      letter-spacing: 0.12em;
+
+    }
+
+    .timeline-item h3 {
+
+      font-size: 19px;
+
+      color: var(--navy);
+
+      margin: 7px 0;
+
+      font-weight: 650;
+
+    }
+
+    .timeline-item p {
+
+      color: #606874;
+
+      font-size: 13px;
+
+      line-height: 2;
+
+    }
+
+    /* ACHIEVEMENTS */
+
+    .achievements {
+
+      background: white;
+
+    }
+
+    .achievement-grid {
+
+      display: grid;
+
+      grid-template-columns: repeat(2, 1fr);
+
+      gap: 22px;
+
+    }
+
+    .achievement-card {
+
+      padding: 35px;
+
+      border: 1px solid var(--line);
+
+      transition: .25s;
+
+    }
+
+    .achievement-card:hover {
+
+      border-color: #8295ad;
+
+      transform: translateY(-3px);
+
+    }
+
+    .achievement-card .number {
+
+      color: #8393a6;
+
+      font-size: 11px;
+
+      letter-spacing: 0.2em;
+
+    }
+
+    .achievement-card h3 {
+
+      font-size: 19px;
+
+      color: var(--navy);
+
+      margin: 15px 0 12px;
+
+    }
+
+    .achievement-card p {
+
+      font-size: 13px;
+
+      color: var(--gray);
+
+      line-height: 2.1;
+
+    }
+
+    /* PROJECTS */
+
+    .projects {
+
+      background: var(--light);
+
+    }
+
+    .project-list {
+
+      display: grid;
+
+      grid-template-columns: repeat(2, 1fr);
+
+      gap: 25px;
+
+    }
+
+    .project-card {
+
+      background: white;
+
+      padding: 38px;
+
+      border: 1px solid var(--line);
+
+    }
+
+    .project-card .category {
+
+      font-size: 10px;
+
+      color: #70849c;
+
+      letter-spacing: 0.2em;
+
+    }
+
+    .project-card h3 {
+
+      font-size: 24px;
+
+      color: var(--navy);
+
+      margin: 15px 0;
+
+    }
+
+    .project-card p {
+
+      color: #626b77;
+
+      font-size: 13px;
+
+      line-height: 2.2;
+
+    }
+
+    /* PHILOSOPHY */
+
+    .philosophy {
+
+      background: var(--navy);
+
+      color: white;
+
+      text-align: center;
+
+    }
+
+    .philosophy .eyebrow {
+
+      color: #b3c3d5;
+
+      margin-bottom: 28px;
+
+    }
+
+    .philosophy h2 {
+
+      font-size: clamp(26px, 4vw, 42px);
+
+      line-height: 1.8;
+
+      letter-spacing: 0.12em;
+
+      font-weight: 550;
+
+    }
+
+    .philosophy p {
+
+      max-width: 680px;
+
+      margin: 35px auto 0;
+
+      color: #c5cfdb;
+
+      font-size: 13px;
+
+      line-height: 2.3;
+
+    }
+
+    /* CONTACT */
+
+    .contact {
+
+      text-align: center;
+
+      background: white;
+
+    }
+
+    .contact-description {
+
+      max-width: 560px;
+
+      margin: 0 auto 35px;
+
+      color: var(--gray);
+
+      font-size: 13px;
+
+      line-height: 2.2;
+
+    }
+
+    .contact-button {
+
+      display: inline-block;
+
+      background: var(--navy);
+
+      color: white;
+
+      padding: 16px 45px;
+
+      font-size: 12px;
+
+      letter-spacing: 0.12em;
+
+      transition: .25s;
+
+    }
+
+    .contact-button:hover {
+
+      background: var(--navy-light);
+
+    }
+
+    /* FOOTER */
+
+    footer {
+
+      background: #101c2c;
+
+      color: white;
+
+      padding: 35px 0;
+
+    }
+
+    .footer-inner {
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: space-between;
+
+      gap: 20px;
+
+    }
+
+    .footer-logo {
+
+      font-size: 16px;
+
+      letter-spacing: 0.13em;
+
+      font-weight: 650;
+
+    }
+
+    .copyright {
+
+      color: #a5b0bf;
+
+      font-size: 10px;
+
+      letter-spacing: 0.1em;
+
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 800px) {
+
+      header {
+
+        height: 66px;
+
+      }
+
+      .menu-toggle {
+
+        display: block;
+
+      }
+
+      nav {
+
+        display: none;
+
+        position: absolute;
+
+        top: 66px;
+
+        left: 0;
+
+        width: 100%;
+
+        background: white;
+
+        padding: 20px 5%;
+
+        border-bottom: 1px solid var(--line);
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 0;
+
+      }
+
+      nav.active {
+
+        display: flex;
+
+      }
+
+      nav a {
+
+        width: 100%;
+
+        padding: 12px 0;
+
+        border-bottom: 1px solid var(--line);
+
+      }
+
+      .hero {
+
+        padding: 125px 0 75px;
+
+        min-height: auto;
+
+      }
+
+      .hero-inner {
+
+        grid-template-columns: 1fr;
+
+        gap: 40px;
+
+      }
+
+      .hero h1 {
+
+        font-size: 42px;
+
+      }
+
+      .hero-photo {
+
+        justify-self: start;
+
+        max-width: 100%;
+
+        height: 390px;
+
+      }
+
+      section {
+
+        padding: 75px 0;
+
+      }
+
+      .section-heading {
+
+        margin-bottom: 38px;
+
+      }
+
+      .section-heading h2 {
+
+        font-size: 27px;
+
+      }
+
+      .profile-grid {
+
+        grid-template-columns: 1fr;
+
+        gap: 30px;
+
+      }
+
+      .achievement-grid,
+
+      .project-list {
+
+        grid-template-columns: 1fr;
+
+      }
+
+      .achievement-card,
+
+      .project-card {
+
+        padding: 27px;
+
+      }
+
+      .profile-row {
+
+        grid-template-columns: 85px 1fr;
+
+      }
+
+      .footer-inner {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+      }
+
+    }
+
+    @media (max-width: 400px) {
+
+      .hero h1 {
+
+        font-size: 35px;
+
+      }
+
+      .hero-photo {
+
+        height: 330px;
+
+      }
+
+      .button {
+
+        min-width: 140px;
+
+      }
+
+    }
+
+  </style>
+
 </head>
+
 <body>
-<header>
-<div class="logo">SHOJI EN</div>
-<nav>
-<a href="#about">ABOUT</a>
-<a href="#career">CAREER</a>
-<a href="#project">PROJECT</a>
-<a href="#vision">VISION</a>
-</nav>
-</header>
 
-<div class="hero">
-<div class="eyebrow">BUSINESS / ENTREPRENEURSHIP / EDUCATION</div>
-<h1>Creating a future<br>with compassion.</h1>
-<p>思いやりから、未来をつくる。</p>
-<div class="sub">PERSONAL PORTFOLIO — 2027</div>
-</div>
+  <!-- HEADER -->
 
-<section id="about">
-<div class="tag">01 — ABOUT</div>
-<h2>About Me</h2>
-<p class="lead">挑戦を通じて価値を生み出し、人や社会の可能性を広げる。ビジネスと教育の両面から、新しい価値の創造に取り組んでいます。</p>
-</section>
+  <header>
 
-<section id="career">
-<div class="tag">02 — CAREER</div>
-<h2>Career</h2>
-<div class="item">
-<h3>Business Development / Sales</h3>
-<p>ベンチャー企業に参画。法人営業、新規事業開拓、営業組織のマネジメントなどに従事。</p>
-</div>
-<div class="item">
-<h3>Management Experience</h3>
-<p>営業戦略の立案、KPI管理、人材育成、組織運営を経験。</p>
-</div>
-<div class="item">
-<h3>Education</h3>
-<p>教育支援活動を通じて、学びと挑戦の機会づくりに取り組む。</p>
-</div>
-</section>
+    <div class="header-inner">
 
-<section id="project">
-<div class="tag">03 — PROJECT</div>
-<h2>Projects</h2>
-<div class="item">
-<h3>Tradeon</h3>
-<p>ビジネスの現場で新たな価値創出と事業成長に挑戦。</p>
-</div>
-<div class="item">
-<h3>Karuna</h3>
-<p>思いやりを軸とした教育・若者支援の取り組み。学びと挑戦の機会を広げることを目指す。</p>
-</div>
-</section>
+      <a href="#top" class="logo">
 
-<section id="vision">
-<div class="tag">04 — VISION</div>
-<h2>Vision</h2>
-<p class="lead">自分自身の成長にとどまらず、人や組織、社会に良い変化を生み出す。ビジネスと教育を通じて、可能性が広がる未来をつくる。</p>
-</section>
+        SHOJI EN
 
-<section id="contact">
-<div class="tag">05 — CONTACT</div>
-<h2>Contact</h2>
-<p class="lead">お仕事や事業に関するお問い合わせは、こちらの窓口からご連絡ください。</p>
-<p style="margin-top:20px;font-size:12px;color:#777">CONTACT INFORMATION — COMING SOON</p>
-</section>
+        <span>OFFICIAL PORTFOLIO</span>
 
-<footer>
-<div class="logo">SHOJI EN</div>
-<p style="margin-top:15px">PERSONAL PORTFOLIO © 2027</p>
-</footer>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle"
+
+        aria-label="メニューを開く" aria-expanded="false">
+
+        ☰
+
+      </button>
+
+      <nav id="navigation">
+
+        <a href="#profile">PROFILE</a>
+
+        <a href="#career">CAREER</a>
+
+        <a href="#achievements">ACHIEVEMENTS</a>
+
+        <a href="#projects">PROJECTS</a>
+
+        <a href="#philosophy">PHILOSOPHY</a>
+
+        <a href="#contact">CONTACT</a>
+
+      </nav>
+
+    </div>
+
+  </header>
+
+  <main>
+
+    <!-- TOP -->
+
+    <section class="hero" id="top">
+
+      <div class="container hero-inner">
+
+        <div class="hero-content">
+
+          <div class="eyebrow">OFFICIAL PORTFOLIO</div>
+
+          <h1>燕曻司 巧</h1>
+
+          <div class="hero-subtitle">
+
+            株式会社TradeOn｜経営コンサルタント
+
+          </div>
+
+          <p class="hero-description">
+
+            これまでの経験と挑戦を通じて培ってきた知見をもとに、
+
+            新たな価値の創造に取り組む。
+
+          </p>
+
+          <div class="hero-links">
+
+            <a href="#profile" class="button">VIEW PROFILE　→</a>
+
+            <a href="#career" class="button">MY CAREER　→</a>
+
+          </div>
+
+        </div>
+
+        <div class="hero-photo">
+
+          <!-- profile.jpg を自分の写真に変更 -->
+
+          <img src="profile.jpg" alt="燕曻司 巧のプロフィール写真"
+
+            onerror="this.style.display='none';">
+
+          <div class="photo-placeholder">
+
+            <strong>SE</strong>
+
+            PROFILE PHOTO
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- PROFILE -->
+
+    <section class="profile" id="profile">
+
+      <div class="container">
+
+        <div class="section-heading">
+
+          <div class="eyebrow">01 / PROFILE</div>
+
+          <h2>プロフィール</h2>
+
+          <p>Personal Introduction</p>
+
+        </div>
+
+        <div class="profile-grid">
+
+          <div>
+
+            <div class="profile-name">燕曻司 巧</div>
+
+            <div class="profile-role">
+
+              株式会社TradeOn / 経営コンサルタント
+
+            </div>
+
+          </div>
+
+          <div>
+
+            <p class="profile-text">
+
+              大学在学中より営業・事業開発の領域に携わり、
+
+              新規事業の推進や営業組織のマネジメントを経験。
+
+              その後、教育・若者支援を目的とした個人事業
+
+              Karunaを創立。
+
+              現在は株式会社TradeOnにて、
+
+              経営コンサルタントとして新たな挑戦に取り組んでいる。
+
+            </p>
+
+            <dl class="profile-table">
+
+              <div class="profile-row">
+
+                <dt>氏名</dt>
+
+                <dd>燕曻司 巧</dd>
+
+              </div>
+
+              <div class="profile-row">
+
+                <dt>所属</dt>
+
+                <dd>株式会社TradeOn</dd>
+
+              </div>
+
+              <div class="profile-row">
+
+                <dt>役職</dt>
+
+                <dd>経営コンサルタント</dd>
+
+              </div>
+
+              <div class="profile-row">
+
+                <dt>活動領域</dt>
+
+                <dd>営業・事業開発・組織マネジメント・教育</dd>
+
+              </div>
+
+            </dl>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- CAREER -->
+
+    <section class="career" id="career">
+
+      <div class="container">
+
+        <div class="section-heading">
+
+          <div class="eyebrow">02 / CAREER</div>
+
+          <h2>経歴</h2>
+
+          <p>Professional Background</p>
+
+        </div>
+
+        <div class="timeline">
+
+          <div class="timeline-item">
+
+            <div class="timeline-date">2022.04 — 2025.03</div>
+
+            <h3>東京理科大学 理学部 応用数学科</h3>
+
+            <p>
+
+              理学部に在籍。数学を中心とした学問を学ぶ。
+
+            </p>
+
+          </div>
+
+          <div class="timeline-item">
+
+            <div class="timeline-date">2022.04 —</div>
+
+            <h3>株式会社TYR</h3>
+
+            <p>
+
+              業務委託として参画。法人営業・個人向け営業を経験。
+
+              事業責任者として新規事業の推進、
+
+              営業組織の構築およびマネジメントに従事。
+
+            </p>
+
+          </div>
+
+          <div class="timeline-item">
+
+            <div class="timeline-date">2026 —</div>
+
+            <h3>Karuna 創立</h3>
+
+            <p>
+
+              総合型学習支援を軸とした個人事業を創立。
+
+              教育・若者支援に関する活動を開始。
+
+            </p>
+
+          </div>
+
+          <div class="timeline-item">
+
+            <div class="timeline-date">2027.01 —</div>
+
+            <h3>株式会社TradeOn</h3>
+
+            <p>
+
+              経営コンサルタントとして参画。
+
+              プロタレ事業部にて営業・事業推進に取り組む。
+
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ACHIEVEMENTS -->
+
+    <section class="achievements" id="achievements">
+
+      <div class="container">
+
+        <div class="section-heading">
+
+          <div class="eyebrow">03 / ACHIEVEMENTS</div>
+
+          <h2>実績・経験</h2>
+
+          <p>Experience & Achievements</p>
+
+        </div>
+
+        <div class="achievement-grid">
+
+          <article class="achievement-card">
+
+            <div class="number">01 / SALES</div>
+
+            <h3>法人・個人営業</h3>
+
+            <p>
+
+              法人向け不動産営業および個人向けリフォーム営業に従事。
+
+              新規開拓から提案、クロージング、
+
+              受注後のフォローまで一貫して経験。
+
+            </p>
+
+          </article>
+
+          <article class="achievement-card">
+
+            <div class="number">02 / MANAGEMENT</div>
+
+            <h3>営業組織マネジメント</h3>
+
+            <p>
+
+              最大20〜29名規模の組織をマネジメント。
+
+              KPI管理、人材育成、1on1などを通じて
+
+              組織運営を推進。
+
+            </p>
+
+          </article>
+
+          <article class="achievement-card">
+
+            <div class="number">03 / BUSINESS DEVELOPMENT</div>
+
+            <h3>新規事業・代理店開拓</h3>
+
+            <p>
+
+              新規事業の営業体制構築や代理店の立ち上げ、
+
+              営業戦略の設計・実行に携わる。
+
+            </p>
+
+          </article>
+
+          <article class="achievement-card">
+
+            <div class="number">04 / ORGANIZATION</div>
+
+            <h3>組織成長への貢献</h3>
+
+            <p>
+
+              営業組織の売上規模を参画時と比較して
+
+              約3倍に拡大する過程に貢献。
+
+            </p>
+
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- PROJECTS -->
+
+    <section class="projects" id="projects">
+
+      <div class="container">
+
+        <div class="section-heading">
+
+          <div class="eyebrow">04 / PROJECTS</div>
+
+          <h2>プロジェクト</h2>
+
+          <p>Business & Projects</p>
+
+        </div>
+
+        <div class="project-list">
+
+          <article class="project-card">
+
+            <div class="category">EDUCATION / SOCIAL CONTRIBUTION</div>
+
+            <h3>Karuna</h3>
+
+            <p>
+
+              2026年創立の総合型学習支援を軸とする個人事業。
+
+              教育や若者支援を通じて、
+
+              一人ひとりが自分らしく挑戦できる環境づくりを目指す。
+
+            </p>
+
+          </article>
+
+          <article class="project-card">
+
+            <div class="category">BUSINESS / CONSULTING</div>
+
+            <h3>TradeOn</h3>
+
+            <p>
+
+              株式会社TradeOnに所属。
+
+              プロタレ事業部において、
+
+              営業活動および事業の成長に取り組む。
+
+            </p>
+
+          </article>
+
+          <article class="project-card">
+
+            <div class="category">SALES / MANAGEMENT</div>
+
+            <h3>TYR</h3>
+
+            <p>
+
+              営業組織の構築、マネジメント、
+
+              新規事業・代理店立ち上げなど、
+
+              事業成長に関わる幅広い業務を経験。
+
+            </p>
+
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- PHILOSOPHY -->
+
+    <section class="philosophy" id="philosophy">
+
+      <div class="container">
+
+        <div class="eyebrow">05 / PHILOSOPHY</div>
+
+        <h2>
+
+          挑戦を重ね、<br>
+
+          価値を創造する。
+
+        </h2>
+
+        <p>
+
+          一つひとつの経験から学び、視座を高め、
+
+          新たな可能性を切り拓いていく。
+
+          <br>
+
+          個人の成長だけでなく、組織や社会に
+
+          新しい価値を生み出すことを大切にしている。
+
+        </p>
+
+      </div>
+
+    </section>
+
+    <!-- CONTACT -->
+
+    <section class="contact" id="contact">
+
+      <div class="container">
+
+        <div class="section-heading">
+
+          <div class="eyebrow">06 / CONTACT</div>
+
+          <h2>お問い合わせ</h2>
+
+          <p>Get in Touch</p>
+
+        </div>
+
+        <p class="contact-description">
+
+          お仕事のご相談、協業、その他お問い合わせは
+
+          下記よりお願いいたします。
+
+        </p>
+
+        <!-- 下のリンクを自分のSNSやメールアドレスに変更 -->
+
+        <a href="mailto:YOUR_EMAIL@example.com"
+
+           class="contact-button">
+
+          CONTACT　→
+
+        </a>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <div class="container footer-inner">
+
+      <div class="footer-logo">SHOJI EN</div>
+
+      <div class="copyright">
+
+        © 2027 SHOJI EN. ALL RIGHTS RESERVED.
+
+      </div>
+
+    </div>
+
+  </footer>
+
+  <script>
+
+    const menuToggle = document.getElementById("menuToggle");
+
+    const navigation = document.getElementById("navigation");
+
+    menuToggle.addEventListener("click", () => {
+
+      const isOpen = navigation.classList.toggle("active");
+
+      menuToggle.setAttribute("aria-expanded", isOpen);
+
+      menuToggle.textContent = isOpen ? "×" : "☰";
+
+    });
+
+    document.querySelectorAll("#navigation a").forEach(link => {
+
+      link.addEventListener("click", () => {
+
+        navigation.classList.remove("active");
+
+        menuToggle.setAttribute("aria-expanded", "false");
+
+        menuToggle.textContent = "☰";
+
+      });
+
+    });
+
+  </script>
+
 </body>
+
 </html>
